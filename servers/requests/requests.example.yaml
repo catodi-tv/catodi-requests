@@ -1,0 +1,39 @@
+# The request service's config file (https://docs.catodi.tv/requests/). Save it as requests.yaml next to
+# compose.yaml; compose mounts it read-only at /config/requests.yaml.
+# `${NAME}` takes the value of the service's environment variable NAME at start (an unset one stops it with the name),
+# so the file itself holds no secrets: set REQUESTS_TOKEN, RADARR_API_KEY and SONARR_API_KEY in its environment.
+
+# What Catodi sends as its request service token (Admin → Requests, the service's key page). openssl rand -hex 32
+token: ${REQUESTS_TOKEN}
+
+backends:
+  # Films. Names (quality profile, root folder, tags) as Radarr shows them; checked at Radarr on every test.
+  - type: radarr
+    url: http://radarr:7878
+    apiKey: ${RADARR_API_KEY} # Radarr: Settings → General
+    qualityProfile: HD-1080p
+    # A request that asks for 4K is added with this profile; leave it out to offer no 4K.
+    # qualityProfile4k: Ultra-HD
+    rootFolder: /movies
+    tags: [catodi]
+    minimumAvailability: released # announced, inCinemas or released
+    # Where Radarr's folders are under Catodi's /media, for its webhooks (longest `from` wins).
+    pathMap:
+      - { from: /movies, to: /media/movies }
+
+  # Series.
+  - type: sonarr
+    url: http://sonarr:8989
+    apiKey: ${SONARR_API_KEY} # Sonarr: Settings → General
+    qualityProfile: HD-1080p
+    rootFolder: /tv
+    seriesType: standard # standard, daily or anime
+    pathMap:
+      - { from: /tv, to: /media/series }
+
+  # A second Radarr for German films: requests in German go here, every other language to the one above.
+  # - type: radarr
+  #   name: movies-de
+  #   language: de
+  #   url: http://radarr-de:7878
+  #   apiKey: ${RADARR_DE_API_KEY}

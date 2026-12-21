@@ -1,0 +1,19 @@
+{
+  "name": "@catodi/request",
+  "private": true,
+  "license": "AGPL-3.0-or-later",
+  "type": "module",
+  "exports": {
+    ".": "./index.ts",
+    "./conformance": "./conformance/index.ts",
+    "./fake": "./fake.ts",
+    "./http": "./http.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "bun test"
+  },
+  "dependencies": {
+    "zod": "4.6.7"
+  }
+}

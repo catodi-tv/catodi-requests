@@ -1,0 +1,23 @@
+name: close-prs
+
+# No code contributions before v1 (CONTRIBUTING.md, D31): a pull request from outside the organisation is closed with
+# a friendly note. For GitHub only; Gitea reads only .gitea/workflows while that folder exists, so it never runs there.
+# pull_request_target so the token may comment on forks' pull requests; the pull request's code is never checked out.
+on:
+  pull_request_target:
+    types: [opened, reopened]
+
+permissions:
+  pull-requests: write
+
+jobs:
+  close:
+    if: ${{ !contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.pull_request.author_association) }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Thank and close
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.html_url }}
+        run: |
+          gh pr close "$PR" --comment "Thank you for this! Until v1, Catodi takes no code contributions, so this pull request is closed. Issues and ideas are very welcome; see CONTRIBUTING.md for why and what comes at v1."

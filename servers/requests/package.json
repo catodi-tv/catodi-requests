@@ -1,0 +1,27 @@
+{
+  "name": "@catodi/requests-service",
+  "version": "0.0.0",
+  "private": true,
+  "license": "AGPL-3.0-or-later",
+  "type": "module",
+  "exports": {
+    "./service": "./service.ts",
+    "./config": "./config.ts"
+  },
+  "scripts": {
+    "start": "bun main.ts requests.example.yaml",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test"
+  },
+  "dependencies": {
+    "@catodi/radarr": "workspace:*",
+    "@catodi/request": "workspace:*",
+    "@catodi/sonarr": "workspace:*",
+    "@catodi/tidarr": "workspace:*",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@catodi/fake-arr": "workspace:*",
+    "@catodi/fake-tidarr": "workspace:*"
+  }
+}

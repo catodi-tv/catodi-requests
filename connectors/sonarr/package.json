@@ -1,0 +1,19 @@
+{
+  "name": "@catodi/sonarr",
+  "private": true,
+  "license": "AGPL-3.0-or-later",
+  "type": "module",
+  "exports": {
+    ".": "./index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "bun test"
+  },
+  "dependencies": {
+    "@catodi/request": "workspace:*"
+  },
+  "devDependencies": {
+    "@catodi/fake-arr": "workspace:*"
+  }
+}

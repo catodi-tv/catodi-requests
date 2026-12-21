@@ -1,0 +1,14 @@
+{
+  "name": "@catodi/fake-arr",
+  "private": true,
+  "license": "AGPL-3.0-or-later",
+  "type": "module",
+  "exports": {
+    ".": "./index.ts"
+  },
+  "scripts": {
+    "serve": "bun serve.ts",
+    "test": "bun test",
+    "typecheck": "tsc --noEmit"
+  }
+}

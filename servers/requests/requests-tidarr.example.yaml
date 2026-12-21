@@ -1,0 +1,14 @@
+# The request service's config file for Catodi Music (https://docs.catodi.tv/requests/). Save it as
+# requests-tidarr.yaml next to compose.music.yaml; compose mounts it read-only at /config/requests.yaml. `${NAME}` takes the value of the service's environment variable NAME at start (an unset one
+# stops it with the name), so the file holds no secrets: set REQUESTS_TOKEN (and TIDARR_API_KEY, if
+# Tidarr asks for one) in its environment.
+
+# What Catodi Music sends as its request service token (Admin → Requests, the service's key page). openssl rand -hex 32
+token: ${REQUESTS_TOKEN}
+
+backends:
+  # Albums, tracks and artists. Albums are named through MusicBrainz, tracks and artists through its Tidal links.
+  - type: tidarr
+    url: http://tidarr:8484
+    # apiKey: ${TIDARR_API_KEY} # only when Tidarr asks for one; reached internally over http it needs none
+    qualityProfile: lossless # high, lossless or hiRes (the best below it when Tidal has less)

@@ -1,0 +1,13 @@
+# Build context of servers/catodi/Dockerfile and workers/transcode/Dockerfile (the repo root). The images bundle
+# from sources and the lockfile, so installed and generated folders stay out.
+.git
+**/node_modules
+**/dist
+**/.expo
+.fixtures
+.smoke
+.data
+**/.data
+.worktrees
+.local
+.artifacts
