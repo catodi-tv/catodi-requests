@@ -16,5 +16,5 @@ other; `sonarr.test.ts` fails when they differ).
 | `withdraw` | the scope's episodes unmonitored with `PUT episode/monitor`; its seasons (absent: every season) unmonitored with `PUT series/{id}`, and the series itself once no season stays monitored; nothing deleted or removed |
 | `ingest` | `Download` → `file.imported` (an upgrade's first deleted file in `replaces`), `Rename` → `file.renamed`, `EpisodeFileDelete` → `file.deleted`; anything else `[]` |
 
-Runs inside the request service (`servers/requests`, D30); its config file supplies the options. Conformance:
+Runs inside the request service (`servers/requests`); its config file supplies the options. Conformance:
 `servers/requests/conformance.test.ts` over HTTP against `tools/fake-arr`.

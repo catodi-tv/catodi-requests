@@ -1,7 +1,7 @@
 name: close-prs
 
-# No code contributions before v1 (CONTRIBUTING.md, D31): a pull request from outside the organisation is closed with
-# a friendly note. For GitHub only; Gitea reads only .gitea/workflows while that folder exists, so it never runs there.
+# No code contributions before v1 (CONTRIBUTING.md): a pull request from outside the organisation is closed with
+# a friendly note.
 # pull_request_target so the token may comment on forks' pull requests; the pull request's code is never checked out.
 on:
   pull_request_target:

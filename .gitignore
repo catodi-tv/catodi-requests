@@ -1,18 +1,8 @@
 node_modules/
 dist/
-.expo/
 .env
 *.log
 .DS_Store
-.fixtures/
-.smoke/
-.data/
-.matrix/
-matrix-report.json
-.e2e-playback/
-.load-check*/
-# Agent layout (docs/orchestration.md "Start here"): worktrees, local-only data (test logins, ffmpeg, locks; a
-# worktree links main's .local, hence no trailing slash) and artifacts (APKs, recordings, screenshots).
 /.worktrees/
 /.local
 /.artifacts/

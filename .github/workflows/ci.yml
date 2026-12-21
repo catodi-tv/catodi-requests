@@ -1,0 +1,63 @@
+name: ci
+
+# Every push and pull request is checked; a push to main then publishes ghcr.io/catodi-tv/catodi-requests as
+# :<first 12 characters of the commit> and :latest.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    container: oven/bun:1.4.5
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - run: bun install --frozen-lockfile
+      - run: bun run check
+
+  # Not needed by the image: a change here first makes the copies differ until catodi follows. Re-run it then.
+  copies:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - run: tools/check-copies.sh
+
+  image:
+    needs: check
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      packages: write
+    concurrency:
+      group: image
+      cancel-in-progress: false
+    env:
+      IMAGE: ghcr.io/catodi-tv/catodi-requests
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build
+        run: |
+          build=${GITHUB_SHA::12}
+          echo "BUILD=$build" >>"$GITHUB_ENV"
+          docker buildx build --load -f servers/requests/Dockerfile --build-arg "CATODI_BUILD=$build" \
+            -t "$IMAGE:$build" -t "$IMAGE:latest" .
+      - name: Starts
+        run: |
+          # Without a config file the service stops and says so: proves that the bundle loads.
+          out=$(timeout 60 docker run --rm "$IMAGE:$BUILD" 2>&1 || true)
+          grep -q 'is not usable' <<<"$out" || { echo "::error::the image did not start: $out"; exit 1; }
+      - name: Push
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin <<<"$TOKEN"
+          docker push "$IMAGE:$BUILD"
+          docker push "$IMAGE:latest"

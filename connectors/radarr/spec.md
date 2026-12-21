@@ -15,4 +15,4 @@ subjects `tmdb:movie`, then `imdb`. Every call sends the key in `X-Api-Key` only
 | `ingest` | webhook `Download` → `file.imported` (an upgrade's first deleted file in `replaces`, the rest `file.deleted`), `Rename` → `file.renamed`, `MovieFileDelete` → `file.deleted`; anything else `[]` |
 
 Errors: 401/403 `unauthorized`; network, timeout, 5xx `unreachable`; 3xx and other 4xx `invalid` (with Radarr's
-validation message); 404 `not-found`. Runs inside the request service (`servers/requests`, D30); its config file supplies the options. Conformance: `servers/requests/conformance.test.ts` over HTTP against `tools/fake-arr`.
+validation message); 404 `not-found`. Runs inside the request service (`servers/requests`); its config file supplies the options. Conformance: `servers/requests/conformance.test.ts` over HTTP against `tools/fake-arr`.

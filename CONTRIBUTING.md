@@ -11,4 +11,4 @@ with thanks. Please describe the change in an issue instead.
 
 **At v1:** code contributions open, with a contributor licence agreement (CLA) so the project can keep its licensing
 options. Catodi is AGPL-3.0-or-later with an app-store permission ([LICENSE](LICENSE),
-LICENSE-EXCEPTION.md).
+[LICENSE-EXCEPTION.md](https://github.com/catodi-tv/catodi/blob/main/LICENSE-EXCEPTION.md)).

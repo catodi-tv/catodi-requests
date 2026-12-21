@@ -1,6 +1,6 @@
 # Tidarr connector
 
-`connectors/tidarr` (`@catodi/tidarr`, W7.3, W8.8): CRP ([protocols/request/spec.md](../../protocols/request/spec.md))
+`connectors/tidarr` (`@catodi/tidarr`): CRP ([protocols/request/spec.md](../../protocols/request/spec.md))
 for **albums, tracks and artists** over [Tidarr](https://github.com/cstaelen/tidarr)'s HTTP API, written from Tidarr's public README and
 API notes and the CRP text. It runs in the request service (`servers/requests`); tests run it against
 `tools/fake-tidarr`, never the real Tidarr.
@@ -31,6 +31,6 @@ API notes and the CRP text. It runs in the request service (`servers/requests`);
 - ponytail: matching by name; an album whose Tidal title differs from MusicBrainz' (beyond case and accents) is
   `not-found`. Upgrade: Tidal IDs from MusicBrainz URL relations.
 
-Runs inside the request service (`servers/requests`, D30). Tests: `servers/requests/conformance.test.ts` (the CRP
+Runs inside the request service (`servers/requests`). Tests: `servers/requests/conformance.test.ts` (the CRP
 suite over HTTP on the fake), `musicbrainz.test.ts` and `tidarr.test.ts` (matching, quality,
 retry of a failed item, history fallback, invalid subject, the key never in a URL).

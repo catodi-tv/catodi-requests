@@ -1,6 +1,6 @@
 # Request service
 
-The request backends outside the Catodi servers (D30, owner 7 Dec 2026). One small Bun process
+The request backends outside the Catodi servers. One small Bun process
 (`servers/requests`, image `ghcr.io/catodi-tv/catodi-requests`) that speaks CRP over HTTP
 (`protocols/request/spec.md` §3) to Catodi or Catodi Music and runs the existing connectors (`connectors/radarr`,
 `connectors/sonarr`, `connectors/tidarr`) against the household's download apps. The Catodi servers contain no
@@ -10,11 +10,11 @@ backend code and name no backend.
 
 | Compose service | Next to | Config holds |
 |---|---|---|
-| `requests-arr` | Catodi (`deploy/compose.yaml`) | Radarr and Sonarr |
-| `requests-tidarr` | Catodi Music (`deploy/compose.music.yaml`) | Tidarr |
+| `requests-arr` | Catodi ([`deploy/compose.yaml`](https://github.com/catodi-tv/catodi/blob/main/deploy/compose.yaml)) | Radarr and Sonarr |
+| `requests-tidarr` | Catodi Music ([`deploy/compose.music.yaml`](https://github.com/catodi-tv/catodi/blob/main/deploy/compose.music.yaml)) | Tidarr |
 
 Same image; the config file decides. Port 8780, `GET /health` for the container check. Without connectors the
-household runs no service and the apps show no request button (core/requests spec §3).
+household runs no service and the apps show no request button ([core/requests spec](https://github.com/catodi-tv/catodi/blob/main/core/requests/spec.md) §3).
 
 ## 2. The config file
 
