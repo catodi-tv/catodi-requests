@@ -138,7 +138,8 @@ push_image() {
     printf '%s' "${REGISTRY_TOKEN:?the REGISTRY_TOKEN secret is missing}" |
       docker login "${registry%%/*}" -u "${REGISTRY_USER:?}" --password-stdin
     docker push "$repo:$sha"
-    docker push "$repo:latest"
+    # On GitHub `latest` is the newest release: release.yml moves it.
+    [[ -n ${NO_LATEST:-} ]] || docker push "$repo:latest"
   fi
 }
 

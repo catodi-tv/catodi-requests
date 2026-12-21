@@ -30,3 +30,5 @@ Bun.serve({
   fetch: (req) => (new URL(req.url).pathname === "/health" ? new Response("ok") : crp(req)),
 });
 log("info", "listening", { port: PORT, backends: config.backends.map((b) => b.name) });
+// As PID 1 Bun ignores both without a handler, and Docker kills it after 10 s. Nothing here needs saving.
+for (const s of ["SIGTERM", "SIGINT"] as const) process.on(s, () => process.exit(0));
