@@ -3,7 +3,7 @@
 # the Radarr, Sonarr or Tidarr instances its mounted config file names (/config/requests.yaml). One image for both
 # household services (requests-arr, requests-tidarr): the config decides. Build from the repo root:
 # docker buildx build -f servers/requests/Dockerfile -t catodi-requests .
-ARG BUN_IMAGE=oven/bun:1.4.5-alpine
+ARG BUN_IMAGE=oven/bun:1.5.0-alpine
 
 FROM ${BUN_IMAGE} AS bundle
 WORKDIR /src

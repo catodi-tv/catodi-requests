@@ -13,7 +13,7 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
-    container: oven/bun:1.4.5
+    container: oven/bun:1.5.0
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
