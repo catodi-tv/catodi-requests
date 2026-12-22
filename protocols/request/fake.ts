@@ -58,7 +58,7 @@ export function createFakeService(opts: {
     },
     async lookup(input) {
       log("lookup", input);
-      const t = title(input.subjects);
+      title(input.subjects);
       const i = held(input.subjects);
       return { externalRef: i?.ref ?? null };
     },
@@ -86,8 +86,14 @@ export function createFakeService(opts: {
       byRef(b.externalRef);
       return [{ type: "file.imported", path: b.path, replaces: null }];
     },
-    connectHook: async (input) => (log("connectHook", input), hooks()),
-    disconnectHook: async (input) => (log("disconnectHook", input), hooks()),
+    connectHook: async (input) => {
+      log("connectHook", input);
+      return hooks();
+    },
+    disconnectHook: async (input) => {
+      log("disconnectHook", input);
+      return hooks();
+    },
   };
 
   return {

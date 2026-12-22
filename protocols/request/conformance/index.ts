@@ -1,5 +1,5 @@
 // The CRP conformance suite (spec.md §8): one set of bun tests any request service runs over HTTP. With a backend
-// fake behind it (servers/requests' `conformance.test.ts`, one Harness per backend kind) the harness also moves items
+// fake behind it (catodi-requests' `conformance.test.ts`, one Harness per backend kind) the harness also moves items
 // (`step`, `remove`) and counts adds; black-box against a running service it leaves them out and those checks are
 // skipped. Every answer is checked with the protocol's schemas, as the host would.
 import { afterAll, beforeAll, describe, expect, test } from "bun:test";

@@ -1,6 +1,6 @@
 // The CRP HTTP binding (spec.md §3): `POST {base}/crp/v2/{call}` with a JSON body and `Authorization: Bearer <token>`;
 // a failed call is a non-2xx answer with a `Problem { code, message }` body. `callService` is the host's side,
-// `serveCrp` a request service's (connectors/service): auth, inputs, errors; the service answers the calls.
+// `serveCrp` a request service's: auth, inputs, errors; the service answers the calls.
 import { timingSafeEqual } from "node:crypto";
 import { z } from "zod";
 import {
@@ -167,10 +167,10 @@ export function serveCrp(opts: { token: string; service: Service; log?: (msg: st
         lookup: () => s.lookup(i),
         submit: () => s.submit(i),
         status: () => s.status(i),
-        withdraw: async () => (await s.withdraw(i), {}),
+        withdraw: () => s.withdraw(i).then(() => ({})),
         ingest: () => s.ingest(i),
-        connectHook: async () => (await s.connectHook(i), {}),
-        disconnectHook: async () => (await s.disconnectHook(i), {}),
+        connectHook: () => s.connectHook(i).then(() => ({})),
+        disconnectHook: () => s.disconnectHook(i).then(() => ({})),
       }[call as Call]();
       return Response.json(answer);
     } catch (err) {

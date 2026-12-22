@@ -1,8 +1,8 @@
 # Catodi Request Protocol (CRP), version 2
 
 What a **host** (`core/requests` in Catodi and Catodi Music) and a **request service** say to each other over HTTP
-(§3, D30), and what a **connector** (code for one kind of backend: Radarr, Sonarr, Tidarr) answers inside that
-service (architecture §11). The hosts contain no connector: `servers/requests` runs them. Written fresh for Catodi
+(§3), and what a **connector** (code for one kind of backend: Radarr, Sonarr, Tidarr) answers inside that
+service (architecture §11). The hosts contain no connector: the request service (the catodi-requests repo) runs them. Written for Catodi
 from the public Servarr docs and Catodi's own model; no other request tool's code or wire format.
 
 `index.ts` holds the zod schemas and the in-process `Connector` interface (§3.1); `crp-v2.schema.json` is the wire
@@ -15,7 +15,7 @@ JSON Schema cannot say (seasons ascending, no subject twice) are rules of this t
 |---|---|
 | Host | The media server. Owns people, approvals, the request's **status**, the library and availability |
 | Connector | Code for a backend kind. Answers; never decides |
-| Request service | A separate process (`servers/requests`) that answers CRP over HTTP and runs connectors for the backends its config file names |
+| Request service | A separate process (ours: `servers/requests` in the catodi-requests repo) that answers CRP over HTTP and runs connectors for the backends its config file names |
 | Target | The host's row for one kind and language: the service's address and token, the libraries its files land in |
 | Subject | What is asked for, by a public ID |
 | Scope | Which part of the subject: seasons, single episodes, an artist's releases |
@@ -70,7 +70,7 @@ with `Problem { code, message }` (§6): `invalid` 400, `unauthorized` 401, `not-
   Per-language backends behind one service mean one host target per language, so lookup, submit, 4K and webhooks
   all reach the same backend.
 - **Options live in the service:** quality profiles, root folders, tags and extra options are its config file
-  (servers/requests spec §2); no call carries them.
+  (the service's spec §2); no call carries them.
 - **`Describe.quality4k`:** the kinds the service can add in 4K. The host offers 4K only for them.
 - **Webhooks:** the backend posts to the host's per-target hook URL. The host checks its hook secret, then forwards
   the delivery as `ingest` with the target's route; the service maps paths through its own path map, so the host
@@ -89,7 +89,7 @@ with `Problem { code, message }` (§6): `invalid` 400, `unauthorized` 401, `not-
 
 ### 3.1 In process: connectors inside a request service
 
-Not part of the protocol, and never on the wire: how `servers/requests` runs its backends. A `Connector`
+Not part of the protocol, and never on the wire: how our request service runs its backends. A `Connector`
 (`index.ts`) has `describe()` (as above, for one backend kind), `extraOptions` (the keys its config may set:
 Radarr's `minimumAvailability`, Sonarr's `seriesType`), and calls that take the backend's `Connection { url, secret }`
 (the API key):
@@ -174,7 +174,7 @@ right token, `unauthorized` with a wrong one, `unreachable` on a closed port, an
 finds the title and `not-found` for an unknown one; `submit` twice gives the same ref; `status` answers; `ingest`
 turns the import, rename and delete webhooks into the three signals.
 
-With a backend fake behind the service (`servers/requests/conformance.test.ts`: once per backend type,
+With a backend fake behind the service (catodi-requests, `servers/requests/conformance.test.ts`: once per backend type,
 `tools/fake-arr` and `tools/fake-tidarr`) the harness also gives `adds`, `step`, `remove` and `urls`, and the suite
 checks one add at the backend for two submits, walks the fake's queue through the phases it lists to `complete`,
 answers `gone` for a removed ref, `withdraw` answers and leaves the ref there, and that no call put the backend's API key in a URL. Black-box (no fake, those

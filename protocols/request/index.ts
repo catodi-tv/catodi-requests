@@ -1,6 +1,6 @@
 // Catodi Request Protocol (CRP), version 2 (spec.md, architecture §11): what a host (core/requests) and a request
-// service (servers/requests) say to each other over HTTP (the wire shapes, crp-v2.schema.json), and the in-process
-// `Connector` a service runs for each backend (connectors/radarr, connectors/sonarr, connectors/tidarr).
+// service (the catodi-requests repo) say to each other over HTTP (the wire shapes, crp-v2.schema.json), and the in-process
+// `Connector` a service runs for each backend (Radarr, Sonarr, Tidarr).
 import { z } from "zod";
 
 /** The one protocol number. Raise it on a breaking change; a version only gains optional fields and enum values (spec §7). */
